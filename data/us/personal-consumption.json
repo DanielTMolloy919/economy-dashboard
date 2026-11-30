@@ -1,8 +1,8 @@
 {
   "id": "personal-consumption",
   "name": "Personal Consumption",
-  "lastUpdated": "2026-09-01",
-  "nextExpectedUpdate": "2026-11-25",
+  "lastUpdated": "2026-10-01",
+  "nextExpectedUpdate": "2026-12-25",
   "source": "FRED",
   "unit": "% YoY",
   "frequency": "Monthly",
@@ -904,10 +904,14 @@
     },
     {
       "date": "2026-08-01",
-      "value": 2.7
+      "value": 2.8
     },
     {
       "date": "2026-09-01",
+      "value": 2.7
+    },
+    {
+      "date": "2026-10-01",
       "value": 2.5
     }
   ]

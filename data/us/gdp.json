@@ -6,7 +6,7 @@
   "source": "FRED",
   "unit": "index",
   "frequency": "Quarterly",
-  "currentValue": 24611.077,
+  "currentValue": 24665.201,
   "previousValue": 24408.011,
   "health": "yellow",
   "series": [
@@ -372,7 +372,7 @@
     },
     {
       "date": "2026-07-01",
-      "value": 24611.077
+      "value": 24665.201
     }
   ]
 }
