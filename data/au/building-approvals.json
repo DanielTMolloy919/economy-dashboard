@@ -1,13 +1,13 @@
 {
   "id": "building-approvals",
   "name": "Building Approvals",
-  "lastUpdated": "2026-09-01",
-  "nextExpectedUpdate": "2026-12-05",
+  "lastUpdated": "2026-10-01",
+  "nextExpectedUpdate": "2027-01-04",
   "source": "ABS",
   "unit": "k dwellings",
   "frequency": "Monthly",
-  "currentValue": 18.3,
-  "previousValue": 17.1,
+  "currentValue": 17.4,
+  "previousValue": 18.4,
   "health": "green",
   "series": [
     {
@@ -1068,7 +1068,7 @@
     },
     {
       "date": "2026-01-01",
-      "value": 10.6
+      "value": 10.7
     },
     {
       "date": "2026-02-01",
@@ -1092,7 +1092,7 @@
     },
     {
       "date": "2026-07-01",
-      "value": 19.2
+      "value": 19.3
     },
     {
       "date": "2026-08-01",
@@ -1100,7 +1100,11 @@
     },
     {
       "date": "2026-09-01",
-      "value": 18.3
+      "value": 18.4
+    },
+    {
+      "date": "2026-10-01",
+      "value": 17.4
     }
   ]
 }

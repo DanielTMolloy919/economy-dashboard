@@ -6,7 +6,7 @@
   "source": "BoE",
   "unit": "USD",
   "frequency": "Monthly",
-  "currentValue": 1.311,
+  "currentValue": 1.3032,
   "previousValue": 1.3397,
   "health": "green",
   "series": [
@@ -1060,7 +1060,7 @@
     },
     {
       "date": "2026-11-01",
-      "value": 1.311
+      "value": 1.3032
     }
   ]
 }

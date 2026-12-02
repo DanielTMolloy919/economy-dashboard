@@ -6,7 +6,7 @@
   "source": "FRED",
   "unit": "index",
   "frequency": "Monthly",
-  "currentValue": 123.6,
+  "currentValue": 124,
   "previousValue": 121.7,
   "health": "yellow",
   "series": [
@@ -1012,7 +1012,7 @@
     },
     {
       "date": "2026-11-01",
-      "value": 123.6
+      "value": 124
     }
   ]
 }

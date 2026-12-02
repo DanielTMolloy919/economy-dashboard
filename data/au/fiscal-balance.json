@@ -1,13 +1,13 @@
 {
   "id": "fiscal-balance",
   "name": "Fiscal Balance",
-  "lastUpdated": "2026-06-01",
-  "nextExpectedUpdate": "2026-11-18",
+  "lastUpdated": "2026-09-01",
+  "nextExpectedUpdate": "2027-02-18",
   "source": "ABS",
   "unit": "A$B",
   "frequency": "Quarterly",
-  "currentValue": -2.8,
-  "previousValue": 0.8,
+  "currentValue": -24.9,
+  "previousValue": -0.8,
   "health": "yellow",
   "series": [
     {
@@ -79,10 +79,6 @@
       "value": -15
     },
     {
-      "date": "2023-06-01",
-      "value": 31
-    },
-    {
       "date": "2023-09-01",
       "value": -9.1
     },
@@ -96,7 +92,7 @@
     },
     {
       "date": "2024-06-01",
-      "value": 16.3
+      "value": 16.4
     },
     {
       "date": "2024-09-01",
@@ -116,19 +112,23 @@
     },
     {
       "date": "2025-09-01",
-      "value": -34.3
+      "value": -34.4
     },
     {
       "date": "2025-12-01",
-      "value": -1.5
+      "value": -1.4
     },
     {
       "date": "2026-03-01",
-      "value": 0.8
+      "value": 0.1
     },
     {
       "date": "2026-06-01",
-      "value": -2.8
+      "value": -0.8
+    },
+    {
+      "date": "2026-09-01",
+      "value": -24.9
     }
   ]
 }

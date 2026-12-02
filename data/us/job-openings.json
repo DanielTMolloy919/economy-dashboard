@@ -1,13 +1,13 @@
 {
   "id": "job-openings",
   "name": "Job Openings",
-  "lastUpdated": "2026-09-01",
-  "nextExpectedUpdate": "2026-11-25",
+  "lastUpdated": "2026-10-01",
+  "nextExpectedUpdate": "2026-12-25",
   "source": "FRED",
   "unit": "k",
   "frequency": "Monthly",
-  "currentValue": 7523,
-  "previousValue": 7190,
+  "currentValue": 7739,
+  "previousValue": 7525,
   "health": "yellow",
   "series": [
     {
@@ -1052,7 +1052,11 @@
     },
     {
       "date": "2026-09-01",
-      "value": 7523
+      "value": 7525
+    },
+    {
+      "date": "2026-10-01",
+      "value": 7739
     }
   ]
 }
