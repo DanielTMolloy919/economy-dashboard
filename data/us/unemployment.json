@@ -1,14 +1,14 @@
 {
   "id": "unemployment",
   "name": "Unemployment",
-  "lastUpdated": "2026-10-01",
-  "nextExpectedUpdate": "2026-12-25",
+  "lastUpdated": "2026-11-01",
+  "nextExpectedUpdate": "2027-01-25",
   "source": "FRED",
   "unit": "%",
   "frequency": "Monthly",
-  "currentValue": 4.1,
-  "previousValue": 4.2,
-  "health": "yellow",
+  "currentValue": 4,
+  "previousValue": 4.1,
+  "health": "green",
   "series": [
     {
       "date": "2005-01-01",
@@ -1053,6 +1053,10 @@
     {
       "date": "2026-10-01",
       "value": 4.1
+    },
+    {
+      "date": "2026-11-01",
+      "value": 4
     }
   ]
 }
