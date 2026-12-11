@@ -1,13 +1,13 @@
 {
   "id": "cad-usd",
   "name": "CAD/USD",
-  "lastUpdated": "2026-11-01",
+  "lastUpdated": "2026-12-01",
   "nextExpectedUpdate": null,
   "source": "FRED",
   "unit": "USD",
   "frequency": "Monthly",
-  "currentValue": 0.696,
-  "previousValue": 0.7165,
+  "currentValue": 0.7043,
+  "previousValue": 0.6999,
   "health": "yellow",
   "series": [
     {
@@ -820,7 +820,11 @@
     },
     {
       "date": "2026-11-01",
-      "value": 0.696
+      "value": 0.6999
+    },
+    {
+      "date": "2026-12-01",
+      "value": 0.7043
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "id": "cpi",
   "name": "Inflation (CPI)",
-  "lastUpdated": "2026-10-01",
-  "nextExpectedUpdate": "2026-12-25",
+  "lastUpdated": "2026-11-01",
+  "nextExpectedUpdate": "2027-01-25",
   "source": "FRED",
   "unit": "% YoY",
   "frequency": "Monthly",
-  "currentValue": 4.1,
-  "previousValue": 4,
-  "health": "red",
+  "currentValue": 3.7,
+  "previousValue": 4.1,
+  "health": "yellow",
   "series": [
     {
       "date": "2005-01-01",
@@ -1053,6 +1053,10 @@
     {
       "date": "2026-10-01",
       "value": 4.1
+    },
+    {
+      "date": "2026-11-01",
+      "value": 3.7
     }
   ]
 }

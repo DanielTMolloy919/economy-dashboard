@@ -1,13 +1,13 @@
 {
   "id": "usd-index",
   "name": "USD Index",
-  "lastUpdated": "2026-11-01",
-  "nextExpectedUpdate": "2027-01-25",
+  "lastUpdated": "2026-12-01",
+  "nextExpectedUpdate": "2027-02-25",
   "source": "FRED",
   "unit": "index",
   "frequency": "Monthly",
-  "currentValue": 124,
-  "previousValue": 121.7,
+  "currentValue": 124.6,
+  "previousValue": 124.3,
   "health": "yellow",
   "series": [
     {
@@ -1012,7 +1012,11 @@
     },
     {
       "date": "2026-11-01",
-      "value": 124
+      "value": 124.3
+    },
+    {
+      "date": "2026-12-01",
+      "value": 124.6
     }
   ]
 }
