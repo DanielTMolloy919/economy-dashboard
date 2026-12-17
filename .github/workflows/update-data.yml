@@ -2,7 +2,7 @@ name: Update Data
 
 on:
   schedule:
-    - cron: '0 * * * *'  # Every hour, on the hour
+    - cron: '17 * * * *'  # Hourly at :17 (minute 0 is GitHub's peak; runs there get delayed or dropped)
   workflow_dispatch:       # Manual trigger from GitHub UI
 
 jobs:
