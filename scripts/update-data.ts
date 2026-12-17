@@ -4,7 +4,7 @@
  * Usage: pnpm tsx scripts/update-data.ts
  *
  * Sources:
- *   - RBA CSV: cash-rate (F1), aud-usd (F11)
+ *   - RBA: cash-rate (Cash Rate Target page + F1.1 interbank rate before 1990), aud-usd (F11)
  *   - World Bank API: (none)
  *   - ABS SDMX API: gdp (ANA_AGG), unemployment (LF), underemployment (LF_UNDER), wages (WPI), cpi (CPI), household-spending (HSI_M), job-vacancies (JV), building-approvals (BA_GCCSA), dwelling-completions (BUILDING_ACTIVITY)
  *   - ABS GFS XLSX: fiscal-balance (cat. 5519.0)

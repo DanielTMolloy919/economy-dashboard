@@ -41,7 +41,7 @@ export function SummaryCards({
                     <HealthBadge status={m.health} />
                     {info && (
                       <span onClick={(e) => e.preventDefault()}>
-                        <MetricInfoPopover info={info} name={m.name} />
+                        <MetricInfoPopover info={info} name={m.name} segments={m.segments} />
                       </span>
                     )}
                   </div>

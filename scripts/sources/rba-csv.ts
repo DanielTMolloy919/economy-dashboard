@@ -1,6 +1,6 @@
 import { parse } from "node-html-parser";
 import { getHealthStatus, getHealthThresholds } from "~/config/health-thresholds";
-import type { MetricData, MetricSeries } from "~/types/metrics";
+import type { MetricData, MetricSegment, MetricSeries } from "~/types/metrics";
 import { nextAbsUpdate, nextRbaMeetingDate } from "./next-update";
 
 const auThresholds = getHealthThresholds("au");
@@ -84,6 +84,15 @@ function toMonthly(
     .map(([month, value]) => ({ date: `${month}-01`, value }));
 }
 
+// Rate cells are a single rate ("4.85") or, Jan–Jul 1990, a target range
+// ("17.00 to 17.50"). A range is stored as its midpoint.
+function parseRateCell(text: string): number | null {
+  const nums = text.split(/\s+to\s+/).map((t) => parseFloat(t));
+  if (nums.length === 0 || nums.some(isNaN)) return null;
+  const mid = nums.reduce((a, b) => a + b, 0) / nums.length;
+  return Math.round(mid * 1000) / 1000;
+}
+
 // Scrape the cash rate decisions table from the RBA statistics page.
 // Primary selector: table#datatable (stable id used by RBA for years).
 // Fallback: any table whose header row contains "Effective Date" and "Cash rate".
@@ -128,8 +137,8 @@ async function scrapeDecisionsTable(): Promise<MetricSeries[]> {
       ?? tds[1];
     if (!date || !rateTd) continue;
 
-    const value = Math.round(parseFloat(rateTd.text.trim()) * 100) / 100;
-    if (!isNaN(value)) points.push({ date, value });
+    const value = parseRateCell(rateTd.text);
+    if (value !== null) points.push({ date, value });
   }
 
   if (points.length === 0) throw new Error("No data rows parsed from cash rate table");
@@ -139,20 +148,77 @@ async function scrapeDecisionsTable(): Promise<MetricSeries[]> {
   return points;
 }
 
+// F1.1 (monthly) dates rows "31/05/1976". Returns the first of that month.
+function parseRbaMonthEnd(dateStr: string): string | null {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dateStr.trim());
+  if (!match) return null;
+  return `${match[3]}-${match[2]}-01`;
+}
+
+// One column of F1.1, by exact title (several F1.1 titles contain
+// "Interbank Overnight Cash Rate").
+async function fetchF11Monthly(title: string): Promise<MetricSeries[]> {
+  const rows = await fetchCsv("f1.1");
+  const colIdx = (rows[1] ?? []).findIndex((h) => h === title);
+  if (colIdx === -1) throw new Error(`Column "${title}" not found in F1.1`);
+  const points: MetricSeries[] = [];
+  for (const row of rows) {
+    const date = parseRbaMonthEnd(row[0] ?? "");
+    const value = parseFloat(row[colIdx] ?? "");
+    if (date && !isNaN(value)) points.push({ date, value });
+  }
+  return points;
+}
+
+const DEFINITIONS = {
+  interbank:
+    "Interbank overnight cash rate, monthly average, dated the first of the month. Before July 1998 the RBA compiles this series from the 11am call rate. RBA table F1.1, series FIRMMCRI.",
+  targetDecisions:
+    "Cash rate target, dated at each Board decision. Entries from 23 Jan to 4 Jul 1990 are target ranges (e.g. 17.00 to 17.50%); the midpoint is shown. RBA Cash Rate Target page.",
+  targetMonthly:
+    "Cash rate target, monthly average, dated the first of the month. RBA table F1.1, series FIRMMCRT.",
+};
+
+// The RBA first announced a cash rate target in January 1990. Before that the
+// series is the interbank overnight cash rate (a market rate), so the chart
+// covers the 1980s. The two are joined at the first target date.
 export async function fetchCashRate(): Promise<MetricData> {
   // Primary: scrape the RBA decisions page — updates same day as each decision.
-  // Fallback: F1 CSV (published with a ~2 week lag post-decision).
-  let series: MetricSeries[];
-
+  // Fallback: F1.1 monthly average of the target (published with a lag).
+  let target: MetricSeries[];
+  let targetDefinition: string;
   try {
-    series = (await scrapeDecisionsTable()).filter((p) => p.date >= "2010-01-01");
-    console.log(`    (cash rate: scraped ${series.length} decisions from RBA page)`);
+    target = await scrapeDecisionsTable();
+    targetDefinition = DEFINITIONS.targetDecisions;
+    console.log(`    (cash rate: scraped ${target.length} decisions from RBA page)`);
   } catch (scrapeErr) {
-    console.warn(`    (cash rate: page scrape failed — ${String(scrapeErr)}; falling back to F1 CSV)`);
-    const rows = await fetchCsv("f1");
-    const points = extractColumn(rows, "Cash Rate Target");
-    series = toMonthly(points).filter((p) => p.date >= "2010-01-01");
+    console.warn(`    (cash rate: page scrape failed — ${String(scrapeErr)}; falling back to F1.1 CSV)`);
+    target = await fetchF11Monthly("Cash Rate Target");
+    targetDefinition = DEFINITIONS.targetMonthly;
   }
+
+  // Older months: the interbank rate for every month before the target starts.
+  const firstTargetMonth = target[0]!.date.slice(0, 7);
+  const interbank = (await fetchF11Monthly("Interbank Overnight Cash Rate")).filter(
+    (p) => p.date.slice(0, 7) < firstTargetMonth,
+  );
+
+  const series = [...interbank, ...target];
+  const segments: MetricSegment[] = [];
+  if (interbank.length > 0) {
+    segments.push({
+      start: interbank[0]!.date,
+      end: interbank.at(-1)!.date,
+      label: "Interbank overnight cash rate",
+      definition: DEFINITIONS.interbank,
+    });
+  }
+  segments.push({
+    start: target[0]!.date,
+    end: target.at(-1)!.date,
+    label: "Cash rate target",
+    definition: targetDefinition,
+  });
 
   const currentValue = series.at(-1)!.value;
   const previousValue = series.at(-2)!.value;
@@ -170,6 +236,7 @@ export async function fetchCashRate(): Promise<MetricData> {
     previousValue,
     health: getHealthStatus(auThresholds, "cash-rate", currentValue),
     series,
+    segments,
   };
 }
 

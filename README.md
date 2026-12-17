@@ -8,7 +8,9 @@ Economic health dashboard for Australia — built with Next.js 15, tRPC, Tailwin
 Hits the ABS SDMX-JSON API with a specific key for each series. Unemployment comes back as a ready-to-use percentage. GDP, CPI, and wages come back as raw index numbers, so the script computes the year-on-year % change by comparing each quarter to the same quarter a year prior.
 
 **RBA** (Cash Rate, AUD/USD)
-Downloads two CSV files directly from the RBA website. The CSVs have a 4-row header before the data starts, so the script skips those. Cash rate data is already monthly. Exchange rate data is daily, so it collapses it to monthly by keeping the last value for each month.
+Cash rate: scrapes every target decision since 23 Jan 1990 from the RBA Cash Rate Target page (a 1990 target range is stored as its midpoint). Months before that come from the interbank overnight cash rate (monthly average, from May 1976) in RBA table F1.1, which before July 1998 is the 11am call rate. Each part is listed in the metric's `segments`, shown in the info popover and as a dashed line on the chart.
+
+AUD/USD: downloads the F11 CSV. Exchange rate data is daily, so it collapses it to monthly by keeping the last value for each month.
 
 **World Bank** (Trade Balance)
 Calls the World Bank REST API for Australia's merchandise trade balance. Comes back in USD, so the script divides by a USD/AUD factor to get AUD billions.

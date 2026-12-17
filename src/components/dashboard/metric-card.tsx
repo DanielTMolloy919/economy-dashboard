@@ -45,7 +45,7 @@ export function MetricCard({ data, definition, filteredSeries, metricInfo, local
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
               <HealthBadge status={data.health} />
-              {info && <MetricInfoPopover info={info} name={data.name} />}
+              {info && <MetricInfoPopover info={info} name={data.name} segments={data.segments} />}
               {(COMPARABLE_METRIC_IDS as readonly string[]).includes(definition.id) && (
                 <Link
                   href={`/metric/${definition.id}`}
@@ -78,6 +78,8 @@ export function MetricCard({ data, definition, filteredSeries, metricInfo, local
             name={data.name}
             unit={data.unit}
             threshold={threshold}
+            breaks={data.segments?.slice(1).map((s) => s.start)}
+            fullYRange={definition.fullYRange}
           />
         </div>
       </CardContent>

@@ -32,12 +32,16 @@ function clean(v: number): number {
 //   so every tick lands on a round number at an even interval.
 export function yAxisScale(
   values: number[],
-  { includeZero = false, maxTicks = 6 }: { includeZero?: boolean; maxTicks?: number } = {},
+  {
+    includeZero = false,
+    maxTicks = 6,
+    clampOutliers = true,
+  }: { includeZero?: boolean; maxTicks?: number; clampOutliers?: boolean } = {},
 ): YAxisScale {
   if (values.length === 0) return { domain: [0, 1], ticks: [0, 1] };
 
   const sorted = [...values].sort((a, b) => a - b);
-  const clamp = values.length >= 10;
+  const clamp = clampOutliers && values.length >= 10;
   let lo = clamp ? sorted[Math.floor(sorted.length * 0.02)]! : sorted[0]!;
   let hi = clamp ? sorted[Math.floor(sorted.length * 0.98)]! : sorted.at(-1)!;
   // Bar length encodes the value, so bars must be measured from zero.

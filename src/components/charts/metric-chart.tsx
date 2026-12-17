@@ -1,6 +1,6 @@
 "use client";
 import { useId } from "react";
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceArea, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from "recharts";
 import {
   ChartContainer,
   ChartTooltip,
@@ -25,6 +25,9 @@ interface MetricChartProps {
   unit: string;
   mini?: boolean;
   threshold?: MetricThreshold;
+  // Dates where the series switches from one source series to the next.
+  breaks?: string[];
+  fullYRange?: boolean;
 }
 
 const BAND_COLORS = {
@@ -67,7 +70,7 @@ function medianGap(times: number[]): number {
   return gaps[Math.floor(gaps.length / 2)]!;
 }
 
-export function MetricChart({ series, chartType, name, unit, mini = false, threshold }: MetricChartProps) {
+export function MetricChart({ series, chartType, name, unit, mini = false, threshold, breaks, fullYRange = false }: MetricChartProps) {
   const chartConfig = {
     value: {
       label: name,
@@ -82,7 +85,10 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
   const data = series.map((p) => ({ value: p.value, t: toTime(p.date) }));
   const values = data.map((d) => d.value);
   const effectiveType: ChartType = chartType === "bar" && data.length > MAX_BARS ? "area" : chartType;
-  const { domain: yDomain, ticks: yTicks } = yAxisScale(values, { includeZero: effectiveType === "bar" });
+  const { domain: yDomain, ticks: yTicks } = yAxisScale(values, {
+    includeZero: effectiveType === "bar",
+    clampOutliers: !fullYRange,
+  });
   const [loY, hiY] = yDomain;
   const bands = !mini && threshold ? buildBands(threshold, loY, hiY) : [];
   const bandElements = bands.map((b, i) => (
@@ -109,6 +115,22 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
   const xTicks = timeTicks(tMin, tMax);
   const xTickFormatter = makeTimeTickFormatter(tMin, tMax);
   const yTickFormatter = makeYTickFormatter(yTicks);
+
+  // Dashed marker at each join, if it falls inside the visible range.
+  const breakElements = mini
+    ? []
+    : (breaks ?? [])
+        .map(toTime)
+        .filter((t) => t > tMin && t <= tMax)
+        .map((t) => (
+          <ReferenceLine
+            key={`break-${t}`}
+            x={t}
+            stroke="var(--muted-foreground)"
+            strokeDasharray="3 3"
+            strokeOpacity={0.6}
+          />
+        ));
 
   const margin = mini
     ? { top: 2, right: 2, bottom: 0, left: 0 }
@@ -161,6 +183,7 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
           {axes}
           <CartesianGrid horizontal={true} vertical={false} />
           {bandElements}
+          {breakElements}
           <Bar dataKey="value" radius={[2, 2, 0, 0]} isAnimationActive={false}>
             {data.map((entry, i) => (
               <Cell
@@ -187,6 +210,7 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
           {axes}
           <CartesianGrid horizontal={true} vertical={false} />
           {bandElements}
+          {breakElements}
           <Area
             type="monotone"
             dataKey="value"
@@ -207,6 +231,7 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
         {axes}
         <CartesianGrid horizontal={true} vertical={false} />
         {bandElements}
+        {breakElements}
         <Line
           type={effectiveType === "step" ? "stepAfter" : "monotone"}
           dataKey="value"

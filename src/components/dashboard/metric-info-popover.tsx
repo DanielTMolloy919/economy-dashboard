@@ -12,6 +12,7 @@ import {
 } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
 import type { MetricInfo } from "~/config/metric-info";
+import type { MetricSegment } from "~/types/metrics";
 
 const thresholdRows = [
   { key: "green" as const, label: "Healthy", dot: "bg-green-500" },
@@ -22,9 +23,18 @@ const thresholdRows = [
 interface MetricInfoPopoverProps {
   info: MetricInfo;
   name: string;
+  segments?: MetricSegment[];
 }
 
-export function MetricInfoPopover({ info, name }: MetricInfoPopoverProps) {
+function formatSegmentDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-AU", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function MetricInfoPopover({ info, name, segments }: MetricInfoPopoverProps) {
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline" size="icon-xs" className="text-muted-foreground hover:text-foreground" />}>
@@ -50,6 +60,22 @@ export function MetricInfoPopover({ info, name }: MetricInfoPopoverProps) {
             </div>
           ))}
         </div>
+        {segments && segments.length > 1 && (
+          <>
+            <Separator />
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-medium">Series</p>
+              {segments.map((seg) => (
+                <div key={seg.start} className="flex flex-col gap-0.5">
+                  <span className="text-xs font-medium">
+                    {formatSegmentDate(seg.start)}–{formatSegmentDate(seg.end)}: {seg.label}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{seg.definition}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </PopoverContent>
     </Popover>
   );

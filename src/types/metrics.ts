@@ -9,6 +9,15 @@ export interface MetricSeries {
   value: number;
 }
 
+// A stretch of a series that comes from one source series. Metrics joined from
+// more than one series list each part, oldest first.
+export interface MetricSegment {
+  start: string; // first date in the segment (YYYY-MM-DD)
+  end: string; // last date in the segment
+  label: string; // series name, e.g. "Cash rate target"
+  definition: string; // what the values are and where they come from
+}
+
 export interface MetricData {
   id: string;
   name: string;
@@ -21,4 +30,5 @@ export interface MetricData {
   previousValue: number;
   health: HealthStatus;
   series: MetricSeries[];
+  segments?: MetricSegment[];
 }

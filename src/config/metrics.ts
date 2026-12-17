@@ -16,6 +16,9 @@ export interface MetricDefinition {
   // Arrow shows neutral if |slope| < trendThreshold — i.e. the series is flat.
   trendWindow: number;
   trendThreshold: number;
+  // Show the full value range on the y-axis instead of trimming the top and
+  // bottom 2% as outliers (for series whose extremes are the point, e.g. 1980s rates).
+  fullYRange?: boolean;
 }
 
 const auMetricDefinitions: MetricDefinition[] = [
@@ -96,12 +99,13 @@ const auMetricDefinitions: MetricDefinition[] = [
     source: "RBA",
     frequency: "~8x/year",
     chartType: "step",
-    description: "RBA official cash rate target",
+    description: "RBA cash rate target; interbank overnight cash rate before 1990",
     section: "Financial & Monetary",
     trendPolarity: "neutral",
     decimals: 2,
     trendWindow: 4,       // last 4 decisions
     trendThreshold: 0.05,
+    fullYRange: true,
   },
   {
     id: "wages",
