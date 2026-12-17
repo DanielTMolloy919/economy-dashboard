@@ -6,7 +6,7 @@
   "source": "FRED",
   "unit": "USD",
   "frequency": "Monthly",
-  "currentValue": 0.5392,
+  "currentValue": 0.5385,
   "previousValue": 0.5422,
   "health": "yellow",
   "series": [
@@ -824,7 +824,7 @@
     },
     {
       "date": "2026-12-01",
-      "value": 0.5392
+      "value": 0.5385
     }
   ]
 }

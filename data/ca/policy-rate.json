@@ -1,13 +1,13 @@
 {
   "id": "policy-rate",
   "name": "Policy Rate",
-  "lastUpdated": "2026-10-01",
+  "lastUpdated": "2026-11-01",
   "nextExpectedUpdate": null,
   "source": "FRED",
   "unit": "%",
   "frequency": "Monthly",
-  "currentValue": 2.45,
-  "previousValue": 2.33,
+  "currentValue": 2.63,
+  "previousValue": 2.45,
   "health": "green",
   "series": [
     {
@@ -817,6 +817,10 @@
     {
       "date": "2026-10-01",
       "value": 2.45
+    },
+    {
+      "date": "2026-11-01",
+      "value": 2.63
     }
   ]
 }

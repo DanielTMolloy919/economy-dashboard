@@ -1,13 +1,13 @@
 {
   "id": "job-vacancies",
   "name": "Job Vacancies",
-  "lastUpdated": "2026-09-01",
-  "nextExpectedUpdate": "2026-12-05",
+  "lastUpdated": "2026-10-01",
+  "nextExpectedUpdate": "2027-01-04",
   "source": "ONS",
   "unit": "k",
   "frequency": "Monthly",
-  "currentValue": 690,
-  "previousValue": 697,
+  "currentValue": 704,
+  "previousValue": 695,
   "health": "yellow",
   "series": [
     {
@@ -1008,7 +1008,7 @@
     },
     {
       "date": "2025-10-01",
-      "value": 730
+      "value": 732
     },
     {
       "date": "2025-11-01",
@@ -1044,15 +1044,19 @@
     },
     {
       "date": "2026-07-01",
-      "value": 708
+      "value": 707
     },
     {
       "date": "2026-08-01",
-      "value": 697
+      "value": 700
     },
     {
       "date": "2026-09-01",
-      "value": 690
+      "value": 695
+    },
+    {
+      "date": "2026-10-01",
+      "value": 704
     }
   ]
 }

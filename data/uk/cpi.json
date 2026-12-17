@@ -1,13 +1,13 @@
 {
   "id": "cpi",
   "name": "Inflation (CPI)",
-  "lastUpdated": "2026-10-01",
-  "nextExpectedUpdate": "2027-01-04",
+  "lastUpdated": "2026-11-01",
+  "nextExpectedUpdate": "2027-02-04",
   "source": "ONS",
   "unit": "% YoY",
   "frequency": "Monthly",
   "currentValue": 3.6,
-  "previousValue": 3.5,
+  "previousValue": 3.6,
   "health": "yellow",
   "series": [
     {
@@ -1056,6 +1056,10 @@
     },
     {
       "date": "2026-10-01",
+      "value": 3.6
+    },
+    {
+      "date": "2026-11-01",
       "value": 3.6
     }
   ]

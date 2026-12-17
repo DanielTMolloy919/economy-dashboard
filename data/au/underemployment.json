@@ -1,13 +1,13 @@
 {
   "id": "underemployment",
   "name": "Underemployment",
-  "lastUpdated": "2026-10-01",
-  "nextExpectedUpdate": "2027-01-04",
+  "lastUpdated": "2026-11-01",
+  "nextExpectedUpdate": "2027-02-04",
   "source": "ABS",
   "unit": "%",
   "frequency": "Monthly",
-  "currentValue": 6.5,
-  "previousValue": 6.6,
+  "currentValue": 6.6,
+  "previousValue": 6.5,
   "health": "green",
   "series": [
     {
@@ -700,7 +700,7 @@
     },
     {
       "date": "2024-05-01",
-      "value": 7
+      "value": 6.9
     },
     {
       "date": "2024-06-01",
@@ -772,7 +772,7 @@
     },
     {
       "date": "2025-11-01",
-      "value": 6.5
+      "value": 6.4
     },
     {
       "date": "2025-12-01",
@@ -817,6 +817,10 @@
     {
       "date": "2026-10-01",
       "value": 6.5
+    },
+    {
+      "date": "2026-11-01",
+      "value": 6.6
     }
   ]
 }

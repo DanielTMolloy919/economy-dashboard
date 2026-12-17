@@ -1,14 +1,14 @@
 {
   "id": "wages",
   "name": "Wage Growth (AWE)",
-  "lastUpdated": "2026-09-01",
-  "nextExpectedUpdate": "2026-12-05",
+  "lastUpdated": "2026-10-01",
+  "nextExpectedUpdate": "2027-01-04",
   "source": "ONS",
   "unit": "% YoY",
   "frequency": "Monthly",
-  "currentValue": 3.6,
-  "previousValue": 3.8,
-  "health": "green",
+  "currentValue": 3.3,
+  "previousValue": 3.7,
+  "health": "yellow",
   "series": [
     {
       "date": "2005-01-01",
@@ -1052,7 +1052,11 @@
     },
     {
       "date": "2026-09-01",
-      "value": 3.6
+      "value": 3.7
+    },
+    {
+      "date": "2026-10-01",
+      "value": 3.3
     }
   ]
 }
