@@ -1,13 +1,13 @@
 {
   "id": "housing-starts",
   "name": "Housing Starts",
-  "lastUpdated": "2026-10-01",
-  "nextExpectedUpdate": "2026-12-25",
+  "lastUpdated": "2026-11-01",
+  "nextExpectedUpdate": "2027-01-25",
   "source": "FRED",
   "unit": "k",
   "frequency": "Monthly",
-  "currentValue": 1309,
-  "previousValue": 1191,
+  "currentValue": 1191,
+  "previousValue": 1282,
   "health": "yellow",
   "series": [
     {
@@ -1052,11 +1052,15 @@
     },
     {
       "date": "2026-09-01",
-      "value": 1191
+      "value": 1197
     },
     {
       "date": "2026-10-01",
-      "value": 1309
+      "value": 1282
+    },
+    {
+      "date": "2026-11-01",
+      "value": 1191
     }
   ]
 }

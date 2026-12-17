@@ -1,13 +1,13 @@
 {
   "id": "building-permits",
   "name": "Building Permits",
-  "lastUpdated": "2026-10-01",
-  "nextExpectedUpdate": "2026-12-25",
+  "lastUpdated": "2026-11-01",
+  "nextExpectedUpdate": "2027-01-25",
   "source": "FRED",
   "unit": "k",
   "frequency": "Monthly",
-  "currentValue": 1297,
-  "previousValue": 1398,
+  "currentValue": 1191,
+  "previousValue": 1297,
   "health": "yellow",
   "series": [
     {
@@ -1057,6 +1057,10 @@
     {
       "date": "2026-10-01",
       "value": 1297
+    },
+    {
+      "date": "2026-11-01",
+      "value": 1191
     }
   ]
 }
