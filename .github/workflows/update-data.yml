@@ -2,7 +2,7 @@ name: Update Data
 
 on:
   schedule:
-    - cron: '0 22 * * 0'  # Every Sunday 22:00 UTC (Mon 8am AEST)
+    - cron: '0 * * * *'  # Every hour, on the hour
   workflow_dispatch:       # Manual trigger from GitHub UI
 
 jobs:
