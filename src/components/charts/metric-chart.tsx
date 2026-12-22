@@ -63,6 +63,7 @@ function buildBands(threshold: MetricThreshold, loY: number, hiY: number) {
 // Bar charts with more points than this become an unreadable comb of
 // sub-pixel bars (e.g. 20 years of monthly data), so draw them as an area.
 const MAX_BARS = 130;
+const DENSE_POINTS = 120;
 
 function medianGap(times: number[]): number {
   if (times.length < 2) return 30 * 24 * 60 * 60 * 1000;
@@ -103,6 +104,9 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
   const values = points.map((d) => d.value);
   const effectiveType: ChartType = chartType === "bar" && points.length > MAX_BARS ? "area" : chartType;
   const data = effectiveType === "step" ? points : withGapBreaks(points);
+  // Curves through dense data turn each wobble into a rounded spike; draw
+  // straight segments once there are too many points to see them apart.
+  const curve = points.length > DENSE_POINTS ? "linear" : "monotone";
   const { domain: yDomain, ticks: yTicks } = yAxisScale(values, {
     includeZero: effectiveType === "bar",
     clampOutliers: !fullYRange,
@@ -232,7 +236,7 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
           {bandElements}
           {breakElements}
           <Area
-            type="monotone"
+            type={curve}
             dataKey="value"
             stroke="var(--color-value)"
             strokeWidth={1.5}
@@ -253,7 +257,7 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
         {bandElements}
         {breakElements}
         <Line
-          type={effectiveType === "step" ? "stepAfter" : "monotone"}
+          type={effectiveType === "step" ? "stepAfter" : curve}
           dataKey="value"
           stroke="var(--color-value)"
           strokeWidth={1.5}
