@@ -117,7 +117,7 @@ export async function fetchGdp(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,ANA_AGG,1.0.0",
     "M1.GPM.20.AUS.Q",
-    "2004-Q1",
+    "1950-Q1",
   );
   const indexSeries = extractSeries(response);
   const series = toYoY(indexSeries, 4);
@@ -146,7 +146,7 @@ export async function fetchGdpPerCapita(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,ANA_AGG,1.0.0",
     "M1.GPM_PCA.20.AUS.Q",
-    "2004-Q1",
+    "1950-Q1",
   );
   const series = extractSeries(response);
   const currentValue = series.at(-1)!.value;
@@ -175,7 +175,7 @@ export async function fetchProductivity(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,ANA_AGG,1.0.0",
     "M5.GPM_PHW.20.AUS.Q",
-    "2004-Q1",
+    "1950-Q1",
   );
   const series = extractSeries(response);
   const currentValue = series.at(-1)!.value;
@@ -203,11 +203,11 @@ export async function fetchUnemployment(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,LF,1.0.0",
     "M13.3.1599.20.AUS.M",
-    "2010-01",
+    "1970-01",
   );
-  const series = extractSeries(response);
-  const currentValue = Math.round(series.at(-1)!.value * 10) / 10;
-  const previousValue = Math.round(series.at(-2)!.value * 10) / 10;
+  const series = extractSeries(response).map((p) => ({ ...p, value: Math.round(p.value * 10) / 10 }));
+  const currentValue = series.at(-1)!.value;
+  const previousValue = series.at(-2)!.value;
   const lastUpdated = series.at(-1)!.date;
   return {
     id: "unemployment",
@@ -232,7 +232,7 @@ export async function fetchWages(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,WPI,1.2.0",
     "1.THRPEB.7.TOT.20.AUS.Q",
-    "2009-Q1",
+    "1990-Q1",
   );
   const indexSeries = extractSeries(response);
   const series = toYoY(indexSeries, 4); // 4 quarters back = 1 year
@@ -261,7 +261,7 @@ export async function fetchUnderemployment(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,LF_UNDER,1.0.1",
     "M22.3.1599.20.AUS.M",
-    "2010-01",
+    "1970-01",
   );
   const series = extractSeries(response);
   const rounded = series.map((p) => ({ ...p, value: Math.round(p.value * 10) / 10 }));
@@ -290,7 +290,7 @@ export async function fetchHouseholdSpending(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,HSI_M,1.6.0",
     "9.TOT.CUR.20.AUS.M",
-    "2014-01",
+    "2010-01",
   );
   const series = extractSeries(response).filter((p) => p.value !== 0);
   const currentValue = Math.round(series.at(-1)!.value * 10) / 10;
@@ -318,7 +318,7 @@ export async function fetchJobVacancies(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,JV,1.0",
     "M1.7.TOT.20.AUS.Q",
-    "2004-Q1",
+    "1970-Q1",
   );
   const series = extractSeries(response);
   const rounded = series.map((p) => ({ ...p, value: Math.round(p.value * 10) / 10 }));
@@ -348,7 +348,7 @@ export async function fetchTrade(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,ITGS,1.2.0",
     "M1.170.20.AUS.M",
-    "2004-01",
+    "1960-01",
   );
   const raw = extractSeries(response);
   const series = raw.map((p) => ({ ...p, value: Math.round((p.value / 1000) * 10) / 10 }));
@@ -378,7 +378,7 @@ export async function fetchBuildingApprovals(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,BA_GCCSA,1.0.0",
     "1.1.9.1.100.10.AUS.M",
-    "2004-01",
+    "1950-01",
   );
   const raw = extractSeries(response);
   const series = raw.map((p) => ({ ...p, value: Math.round((p.value / 1000) * 10) / 10 }));
@@ -408,7 +408,7 @@ export async function fetchDwellingCompletions(): Promise<MetricData> {
   const response = await fetchAbs(
     "ABS,BUILDING_ACTIVITY,1.0.0",
     "M7.AUS.CUR.1.9.100.20.Q",
-    "2004-Q1",
+    "1980-Q1",
   );
   const raw = extractSeries(response);
   const series = raw.map((p) => ({ ...p, value: Math.round((p.value / 1000) * 10) / 10 }));
@@ -430,10 +430,10 @@ export async function fetchDwellingCompletions(): Promise<MetricData> {
   };
 }
 
-// Quarterly CPI YoY (2009–): CPI 2.0.0, key 1.10001..50.Q → toYoY(4)
+// Quarterly CPI YoY (1949–): CPI 2.0.0, key 1.10001..50.Q → toYoY(4)
 async function fetchQuarterlyCpiSeries(): Promise<MetricSeries[]> {
   return toYoY(
-    extractSeries(await fetchAbs("ABS,CPI,2.0.0", "1.10001..50.Q", "2009-Q1")),
+    extractSeries(await fetchAbs("ABS,CPI,2.0.0", "1.10001..50.Q", "1940-Q1")),
     4,
   );
 }

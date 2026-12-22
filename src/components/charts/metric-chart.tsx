@@ -70,6 +70,23 @@ function medianGap(times: number[]): number {
   return gaps[Math.floor(gaps.length / 2)]!;
 }
 
+// A gap much longer than the usual spacing means the source stopped publishing
+// (e.g. the ABS suspended the job vacancies survey in 2008–09). Insert a null
+// point there so lines and areas break instead of drawing straight across.
+// Step charts are skipped: their gaps are just long stretches without a change.
+const GAP_FACTOR = 2.5;
+
+function withGapBreaks(points: { value: number; t: number }[]): { value: number | null; t: number }[] {
+  const gap = medianGap(points.map((p) => p.t));
+  const out: { value: number | null; t: number }[] = [];
+  points.forEach((p, i) => {
+    const prev = points[i - 1];
+    if (prev && p.t - prev.t > gap * GAP_FACTOR) out.push({ value: null, t: (prev.t + p.t) / 2 });
+    out.push(p);
+  });
+  return out;
+}
+
 export function MetricChart({ series, chartType, name, unit, mini = false, threshold, breaks, fullYRange = false }: MetricChartProps) {
   const chartConfig = {
     value: {
@@ -82,9 +99,10 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
     },
   } satisfies ChartConfig;
   const gradientId = `fill-${useId().replace(/:/g, "")}`;
-  const data = series.map((p) => ({ value: p.value, t: toTime(p.date) }));
-  const values = data.map((d) => d.value);
-  const effectiveType: ChartType = chartType === "bar" && data.length > MAX_BARS ? "area" : chartType;
+  const points = series.map((p) => ({ value: p.value, t: toTime(p.date) }));
+  const values = points.map((d) => d.value);
+  const effectiveType: ChartType = chartType === "bar" && points.length > MAX_BARS ? "area" : chartType;
+  const data = effectiveType === "step" ? points : withGapBreaks(points);
   const { domain: yDomain, ticks: yTicks } = yAxisScale(values, {
     includeZero: effectiveType === "bar",
     clampOutliers: !fullYRange,
@@ -168,7 +186,9 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
               return t === undefined ? "" : formatTooltipDate(t);
             }}
             formatter={(value) =>
-              `${(value as number).toLocaleString("en-AU", { maximumFractionDigits: 2 })} ${unit.split(" ")[0]}`
+              value == null
+                ? "No data"
+                : `${(value as number).toLocaleString("en-AU", { maximumFractionDigits: 2 })} ${unit.split(" ")[0]}`
             }
           />
         }
@@ -188,7 +208,7 @@ export function MetricChart({ series, chartType, name, unit, mini = false, thres
             {data.map((entry, i) => (
               <Cell
                 key={i}
-                fill={entry.value >= 0 ? "var(--color-value)" : "var(--color-negative)"}
+                fill={(entry.value ?? 0) >= 0 ? "var(--color-value)" : "var(--color-negative)"}
               />
             ))}
           </Bar>
