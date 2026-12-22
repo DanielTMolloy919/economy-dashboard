@@ -13,7 +13,7 @@ import {
 } from "~/config/health-thresholds";
 import { getMetricInfo } from "~/config/metric-info";
 import { computeScoreHistory } from "~/lib/score-history";
-import { TimeRangeTabs, type TimeRange } from "~/components/dashboard/time-range-tabs";
+import { TimeRangeTabs, filterByRange, useTimeRange } from "~/components/dashboard/time-range-tabs";
 import { OverallHealth } from "~/components/dashboard/overall-health";
 import { SummaryCards } from "~/components/dashboard/summary-cards";
 import { MetricCard } from "~/components/dashboard/metric-card";
@@ -23,17 +23,6 @@ import { Button } from "~/components/ui/button";
 import { CountrySwitcher } from "~/components/dashboard/country-switcher";
 import { ScoreHistoryChart } from "~/components/dashboard/score-history-chart";
 import { Separator } from "~/components/ui/separator";
-
-function filterSeries(
-  series: MetricData["series"],
-  range: TimeRange,
-): MetricData["series"] {
-  if (range === "all") return series;
-  const yearsBack = range === "1Y" ? 1 : range === "5Y" ? 5 : 10;
-  const cutoff = new Date();
-  cutoff.setFullYear(cutoff.getFullYear() - yearsBack);
-  return series.filter((p) => new Date(p.date) >= cutoff);
-}
 
 function formatReplayDate(date: string): string {
   const d = new Date(date + "T00:00:00");
@@ -49,7 +38,7 @@ export function DashboardView({
 }) {
   const [country, setCountry] = useState<CountryCode>(initialCountry);
   const [metrics, setMetrics] = useState<MetricData[]>(initialMetrics);
-  const [timeRange, setTimeRange] = useState<TimeRange>("all");
+  const [timeRange, setTimeRange] = useTimeRange();
   const [replayDate, setReplayDate] = useState<string | null>(null);
   const [showBands, setShowBands] = useAtom(showBandsAtom);
 
@@ -60,7 +49,7 @@ export function DashboardView({
     setMetrics(data);
     setCountry(code);
     setReplayDate(null);
-    window.history.pushState(null, "", `/${code}`);
+    window.history.pushState(null, "", `/${code}${window.location.search}`);
   }
 
   const config = countries[country];
@@ -229,7 +218,7 @@ export function DashboardView({
                 <MetricCard
                   data={data}
                   definition={def}
-                  filteredSeries={filterSeries(data.series, timeRange)}
+                  filteredSeries={filterByRange(data.series, timeRange)}
                   metricInfo={metricInfoMap}
                   locale={config.locale}
                   threshold={showBands ? thresholds[id] : undefined}
@@ -259,7 +248,7 @@ export function DashboardView({
                     <MetricCard
                       data={data}
                       definition={def}
-                      filteredSeries={filterSeries(data.series, timeRange)}
+                      filteredSeries={filterByRange(data.series, timeRange)}
                       metricInfo={metricInfoMap}
                       locale={config.locale}
                       threshold={showBands ? thresholds[def.id] : undefined}

@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowLeftIcon } from "lucide-react";
 import { Card, CardContent } from "~/components/ui/card";
@@ -11,7 +11,8 @@ import {
 } from "~/components/dashboard/trend-arrow";
 import {
   TimeRangeTabs,
-  type TimeRange,
+  filterByRange,
+  useTimeRange,
 } from "~/components/dashboard/time-range-tabs";
 import {
   MultiCountryChart,
@@ -47,22 +48,6 @@ interface MetricCompareViewProps {
   countryData: CountryMetricSummary[];
 }
 
-function filterRows(rows: MultiCountryRow[], range: TimeRange) {
-  if (range === "all") return rows;
-  const yearsBack = range === "1Y" ? 1 : range === "5Y" ? 5 : 10;
-  const cutoff = new Date();
-  cutoff.setFullYear(cutoff.getFullYear() - yearsBack);
-  return rows.filter((r) => new Date(r.date) >= cutoff);
-}
-
-function filterSeries(series: MetricSeries[], range: TimeRange) {
-  if (range === "all") return series;
-  const yearsBack = range === "1Y" ? 1 : range === "5Y" ? 5 : 10;
-  const cutoff = new Date();
-  cutoff.setFullYear(cutoff.getFullYear() - yearsBack);
-  return series.filter((p) => new Date(p.date) >= cutoff);
-}
-
 export function MetricCompareView({
   metricId,
   metricName,
@@ -71,10 +56,10 @@ export function MetricCompareView({
   mergedRows,
   countryData,
 }: MetricCompareViewProps) {
-  const [timeRange, setTimeRange] = useState<TimeRange>("all");
+  const [timeRange, setTimeRange] = useTimeRange();
 
   const filteredRows = useMemo(
-    () => filterRows(mergedRows, timeRange),
+    () => filterByRange(mergedRows, timeRange),
     [mergedRows, timeRange],
   );
 
@@ -145,7 +130,7 @@ export function MetricCompareView({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {sortedCountries.map((c) => {
             const trend = getTrendDirection(
-              filterSeries(c.series, timeRange),
+              filterByRange(c.series, timeRange),
               c.trendWindow,
               c.trendThreshold,
             );

@@ -120,16 +120,3 @@ export function getMetricById(country: CountryCode, id: string): MetricData | nu
     return null;
   }
 }
-
-export function filterSeriesByRange(
-  series: MetricData["series"],
-  range: "1Y" | "5Y" | "10Y" | "all",
-): MetricData["series"] {
-  if (range === "all") return series;
-
-  const now = new Date();
-  const yearsBack = range === "1Y" ? 1 : range === "5Y" ? 5 : 10;
-  const cutoff = new Date(now.getFullYear() - yearsBack, now.getMonth(), now.getDate());
-
-  return series.filter((point) => new Date(point.date) >= cutoff);
-}
