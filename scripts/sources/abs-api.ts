@@ -1,5 +1,6 @@
 import { getHealthStatus, getHealthThresholds } from "~/config/health-thresholds";
 import type { MetricData, MetricSeries } from "~/types/metrics";
+import { AbsUnavailableError } from "./abs-outage";
 import { nextAbsUpdate } from "./next-update";
 
 const auThresholds = getHealthThresholds("au");
@@ -55,6 +56,8 @@ async function fetchAbs(
   const res = await fetch(url, {
     headers: { Accept: "application/vnd.sdmx.data+json;version=2.0" },
   });
+  if (res.status === 503)
+    throw new AbsUnavailableError(`ABS unavailable: 503 for ${dataflow}/${key}`);
   if (!res.ok)
     throw new Error(`ABS fetch failed: ${res.status} for ${dataflow}/${key}`);
   return (await res.json()) as AbsResponse;

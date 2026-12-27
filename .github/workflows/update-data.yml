@@ -25,14 +25,23 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+        id: install
 
+      # Each country runs, and whatever succeeded is committed, even if another
+      # country failed. A failed step still fails the job.
       - run: pnpm tsx scripts/update-data.ts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm tsx scripts/update-data-us.ts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm tsx scripts/update-data-uk.ts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm tsx scripts/update-data-nz.ts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm tsx scripts/update-data-ca.ts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
 
       - name: Commit updated data
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -17,6 +17,7 @@ import type { MetricData } from "~/types/metrics";
 import { fetchCashRate, fetchAudUsd } from "./sources/rba-csv";
 import { fetchGdp, fetchGdpPerCapita, fetchProductivity, fetchTrade, fetchUnemployment, fetchUnderemployment, fetchWages, fetchCpi, fetchQuarterlyCpi, fetchHouseholdSpending, fetchJobVacancies, fetchBuildingApprovals, fetchDwellingCompletions } from "./sources/abs-api";
 import { fetchFiscalBalance } from "./sources/abs-gfs";
+import { isExpectedAbsOutage } from "./sources/abs-outage";
 import { computeRealWages } from "./sources/derived";
 
 const DATA_DIR = join(process.cwd(), "data", "au");
@@ -34,6 +35,19 @@ function keep(id: string, reason: string) {
 }
 
 const failures: string[] = [];
+const outages: string[] = [];
+
+function recordFailure(name: string, err: unknown) {
+  const message = err instanceof Error ? err.message : String(err);
+  if (isExpectedAbsOutage(err)) {
+    keep(name, message);
+    outages.push(name);
+    return;
+  }
+  console.error(`  ✗ ${name}: ${message}`);
+  console.error(`    Existing data retained.`);
+  failures.push(name);
+}
 
 async function run(
   name: string,
@@ -43,10 +57,7 @@ async function run(
     const data = await fetcher();
     write(data);
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error(`  ✗ ${name}: ${message}`);
-    failures.push(name);
-    console.error(`    Existing data retained.`);
+    recordFailure(name, err);
   }
 }
 
@@ -77,9 +88,12 @@ async function main() {
     const cpi = await fetchQuarterlyCpi();
     write(computeRealWages(wages, cpi, "au"));
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error(`  ✗ real-wages: ${message}`);
-    failures.push("real-wages");
+    recordFailure("real-wages", err);
+  }
+
+  if (outages.length > 0) {
+    // "::warning::" shows up as an annotation on the GitHub Actions run.
+    console.log(`\n::warning::ABS is offline; ${outages.length} metric(s) kept existing data: ${outages.join(", ")}`);
   }
 
   if (failures.length > 0) {

@@ -1,6 +1,7 @@
 import * as XLSX from "xlsx";
 import { getHealthStatus, getHealthThresholds } from "~/config/health-thresholds";
 import type { MetricData, MetricSeries } from "~/types/metrics";
+import { AbsUnavailableError } from "./abs-outage";
 import { nextAbsUpdate } from "./next-update";
 
 const auThresholds = getHealthThresholds("au");
@@ -30,6 +31,9 @@ async function fetchGfsXlsx(
 ): Promise<ArrayBuffer | null> {
   const url = `${ABS_GFS_BASE}/${mon}-${year}/${label}%20Quarter%20${year}.xlsx`;
   const res = await fetch(url);
+  // A missing quarter is a 404. A 503 means the site is down, so stop rather than
+  // build a partial series from whichever files happened to load.
+  if (res.status === 503) throw new AbsUnavailableError(`ABS unavailable: 503 for ${url}`);
   if (!res.ok) return null;
   return res.arrayBuffer();
 }
