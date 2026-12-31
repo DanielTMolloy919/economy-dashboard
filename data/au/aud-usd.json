@@ -1,14 +1,14 @@
 {
   "id": "aud-usd",
   "name": "AUD/USD",
-  "lastUpdated": "2026-11-01",
-  "nextExpectedUpdate": "2027-02-04",
+  "lastUpdated": "2026-12-01",
+  "nextExpectedUpdate": "2027-03-07",
   "source": "RBA",
   "unit": "USD",
   "frequency": "Monthly",
-  "currentValue": 0.6643,
-  "previousValue": 0.704,
-  "health": "green",
+  "currentValue": 0.6491,
+  "previousValue": 0.6643,
+  "health": "yellow",
   "series": [
     {
       "date": "2010-01-01",
@@ -821,6 +821,10 @@
     {
       "date": "2026-11-01",
       "value": 0.6643
+    },
+    {
+      "date": "2026-12-01",
+      "value": 0.6491
     }
   ]
 }
