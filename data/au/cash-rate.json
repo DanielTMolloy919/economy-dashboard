@@ -2,7 +2,7 @@
   "id": "cash-rate",
   "name": "Cash Rate",
   "lastUpdated": "2026-12-09",
-  "nextExpectedUpdate": null,
+  "nextExpectedUpdate": "2027-02-09",
   "source": "RBA",
   "unit": "%",
   "frequency": "~8x/year",
